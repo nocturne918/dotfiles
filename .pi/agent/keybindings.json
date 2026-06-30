@@ -1,0 +1,14 @@
+{
+  "tui.editor.cursorUp": ["alt+k"],
+  "tui.editor.cursorDown": ["alt+j"],
+  "tui.editor.cursorLeft": ["alt+h"],
+  "tui.editor.cursorRight": ["alt+l"],
+  "tui.editor.cursorWordLeft": ["alt+b"],
+  "tui.editor.cursorWordRight": ["alt+w"],
+  "tui.select.up": ["alt+k", "up"],
+  "tui.select.down": ["alt+j", "down"],
+  "tui.select.confirm": ["alt+l", "enter"],
+  "tui.select.cancel": ["alt+h", "escape", "ctrl+c"],
+  "app.tree.unfoldOrDown": ["alt+l", "ctrl+right"],
+  "app.tree.foldOrUp": ["alt+h", "ctrl+left"]
+}

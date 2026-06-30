@@ -1,0 +1,35 @@
+[user]
+  name = nocturne918
+  email = andrewchuangsaladin@gmail.com
+
+[core]
+  editor = nvim
+  pager = less -RFX
+  excludesfile = ~/.gitignore_global
+
+[init]
+  defaultBranch = main
+
+[pull]
+  rebase = true
+
+[merge]
+  conflictStyle = zdiff3
+
+[diff]
+  tool = vimdiff
+  algorithm = histogram
+  colorMoved = default
+
+[mergetool]
+  prompt = false
+  keepBackup = false
+
+[branch]
+  sort = -committerdate
+
+[log]
+  decorate = auto
+
+[url "git@github.com:"]
+  insteadOf = https://github.com/

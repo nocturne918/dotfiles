@@ -1,0 +1,4 @@
+theme = "Apple System Colors"
+window-decoration = false
+font-family = "JetBrains Mono"
+copy-on-select = clipboard

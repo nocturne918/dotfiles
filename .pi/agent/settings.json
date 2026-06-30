@@ -1,0 +1,17 @@
+{
+  "lastChangelogVersion": "0.79.10",
+  "defaultProvider": "deepseek",
+  "defaultModel": "deepseek-v4-flash",
+  "packages": [
+    "npm:pi-provider-litellm",
+    "npm:pi-codex-goal",
+    "npm:pi-vision-proxy"
+  ],
+  "autocompleteMaxVisible": 10,
+  "theme": "dark",
+  "compaction": {
+    "enabled": true
+  },
+  "defaultThinkingLevel": "high",
+  "hideThinkingBlock": true
+}
