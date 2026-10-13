@@ -117,3 +117,5 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 export EDITOR="/Applications/Visual\ Studio\ Code.app"
 export PATH="$HOME/.local/bin:$PATH"
 typeset -U path
+export JAVA_HOME=$(/usr/libexec/java_home -v 26)
+export PATH="$JAVA_HOME/bin:$PATH"

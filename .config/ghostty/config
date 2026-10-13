@@ -1,4 +1,19 @@
-theme = "Apple System Colors"
+theme = "Raycast Dark"
 window-decoration = false
-font-family = "JetBrains Mono"
+font-family = "JetBrainsMono Nerd Font"
+font-size=14
 copy-on-select = clipboard
+unfocused-split-opacity = 1.0
+split-divider-color = "#0000FF"
+
+# split navigation (Cmd + Ctrl + hjkl)
+keybind = super+ctrl+h=goto_split:left
+keybind = super+ctrl+j=goto_split:down
+keybind = super+ctrl+k=goto_split:up
+keybind = super+ctrl+l=goto_split:right
+
+# split resize (Cmd + Option + hjkl)
+keybind = super+alt+h=resize_split:left,10
+keybind = super+alt+j=resize_split:down,10
+keybind = super+alt+k=resize_split:up,10
+keybind = super+alt+l=resize_split:right,10

@@ -1,8 +1,9 @@
--- ─── Core options ───
+-- Core options
 vim.opt.number = true
 vim.opt.relativenumber = true
-vim.opt.tabstop = 4
-vim.opt.shiftwidth = 4
+vim.opt.tabstop = 2
+vim.opt.shiftwidth = 2
+vim.opt.softtabstop = 2
 vim.opt.expandtab = true
 vim.opt.wrap = false
 vim.opt.swapfile = false
@@ -21,51 +22,68 @@ vim.opt.signcolumn = "yes"
 
 vim.g.mapleader = " "
 
--- ─── Appearance ───
-vim.cmd.colorscheme("vim")
+-- Plugin manager
+local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
+if not (vim.uv or vim.loop).fs_stat(lazypath) then
+  vim.fn.system({
+    "git", "clone", "--filter=blob:none", "--branch=stable",
+    "https://github.com/folke/lazy.nvim.git", lazypath,
+  })
+end
+vim.opt.rtp:prepend(lazypath)
+
+require("lazy").setup({
+  spec = { { import = "plugins" } },
+  change_detection = { notify = false },
+})
+
+-- Appearance
+vim.cmd.colorscheme("dark2026")
 vim.cmd(":hi StatusLine guibg=NONE")
 vim.api.nvim_set_hl(0, "LineNr", { fg = "#5a5a5a" })
 vim.api.nvim_set_hl(0, "CursorLineNr", { fg = "#ffffff", bold = true })
 
--- ─── Leader keymaps ───
+-- Leader keymaps
 local map = vim.keymap.set
-
 map("n", "<leader>w", ":w<CR>", { desc = "Save" })
 map("n", "<leader>q", ":quit<CR>", { desc = "Quit" })
 map("n", "<leader>x", ":xit<CR>", { desc = "Save and quit" })
-map("n", "<leader>e", ":Explore<CR>", { desc = "File explorer" })
-map("n", "<leader>ff", ":find ", { desc = "Find file" })
-map("n", "<leader>fg", ":grep ", { desc = "Grep" })
-map("n", "<leader>fb", ":buffers<CR>:buffer ", { desc = "Buffers" })
+map("n", "<leader>e", ":Lexplore!<CR>", { desc = "File explorer (right)" })
 map("n", "<leader>bd", ":bdelete<CR>", { desc = "Delete buffer" })
 map("n", "<leader>n", ":bnext<CR>", { desc = "Next buffer" })
 map("n", "<leader>p", ":bprevious<CR>", { desc = "Previous buffer" })
 map("n", "<leader>lf", vim.lsp.buf.format, { desc = "Format" })
 map("n", "<leader>c", ":nohlsearch<CR>", { desc = "Clear search highlight" })
 
--- ─── Window navigation ───
-map("n", "<A-h>", "<C-w>h", { desc = "Window left" })
-map("n", "<A-j>", "<C-w>j", { desc = "Window down" })
-map("n", "<A-k>", "<C-w>k", { desc = "Window up" })
-map("n", "<A-l>", "<C-w>l", { desc = "Window right" })
+-- Window navigation
+map("n", "<C-h>", "<C-w>h", { desc = "Window left" })
+map("n", "<C-j>", "<C-w>j", { desc = "Window down" })
+map("n", "<C-k>", "<C-w>k", { desc = "Window up" })
+map("n", "<C-l>", "<C-w>l", { desc = "Window right" })
 map("n", "<A-=>", "<C-w>=", { desc = "Equalize windows" })
 map("n", "<A-->", "<C-w>_", { desc = "Maximize height" })
 
--- ─── Move lines (visual mode) ───
-map("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move line down" })
-map("v", "K", ":m '<-2<CR>gv=gv", { desc = "Move line up" })
+-- Window resize
+map("n", "<A-l>", ":vertical resize -2<CR>", { desc = "Decrease window width" })
+map("n", "<A-k>", ":resize -2<CR>", { desc = "Decrease window height" })
+map("n", "<A-j>", ":resize +2<CR>", { desc = "Increase window height" })
+map("n", "<A-h>", ":vertical resize +2<CR>", { desc = "Increase window width" })
 
--- ─── Better search ───
+-- Move lines (visual mode)
+map("x", "J", ":m '>+1<CR>gv=gv", { desc = "Move line down" })
+map("x", "K", ":m '<-2<CR>gv=gv", { desc = "Move line up" })
+
+-- Better search
 map("n", "n", "nzzzv", { desc = "Center on next match" })
 map("n", "N", "Nzzzv", { desc = "Center on prev match" })
 
--- ─── Quickfix ───
+-- Quickfix
 map("n", "<leader>co", ":copen<CR>", { desc = "Open quickfix" })
 map("n", "<leader>cc", ":cclose<CR>", { desc = "Close quickfix" })
 map("n", "<leader>cn", ":cnext<CR>", { desc = "Next quickfix" })
 map("n", "<leader>cp", ":cprevious<CR>", { desc = "Prev quickfix" })
 
--- ─── Status line ───
+-- Status line
 function _G.statusline()
   local mode = vim.api.nvim_get_mode().mode:sub(1,1)
   local filename = vim.fn.expand("%:t")
@@ -80,7 +98,7 @@ end
 vim.o.statusline = "%!v:lua.statusline()"
 vim.o.laststatus = 2
 
--- ─── LSP ───
+-- LSP
 vim.lsp.enable({ "lua_ls" })
 
 -- LSP keymaps
@@ -98,7 +116,7 @@ map("n", "[d", vim.diagnostic.goto_prev, { desc = "Prev diagnostic" })
 -- LSP inlay hints
 vim.lsp.inlay_hint.enable(true)
 
--- ─── Completions (built-in) ───
+-- Completions (built-in)
 vim.o.completeopt = "menuone,noselect"
 
 -- Tab through completion menu
@@ -124,7 +142,7 @@ map("i", "<CR>", function()
   return "<CR>"
 end, { expr = true, desc = "Accept completion" })
 
--- ─── Grep with quickfix ───
+-- Grep with quickfix
 map("n", "<leader>sg", function()
   local word = vim.fn.expand("<cword>")
   vim.ui.input({ prompt = "Grep: ", default = word }, function(input)
@@ -135,13 +153,20 @@ map("n", "<leader>sg", function()
   end)
 end, { desc = "Smart grep" })
 
--- ─── Netrw (built-in file explorer) ───
+-- Netrw
 vim.g.netrw_banner = 0
-vim.g.netrw_liststyle = 3   -- tree view
+vim.g.netrw_liststyle = 3       -- tree view
 vim.g.netrw_browse_split = 4    -- open in previous window
+vim.g.netrw_altv = 1            -- open vertical splits to the right
 vim.g.netrw_winsize = 25
 
--- ─── Highlight yank ───
+-- Open on the right by default
+vim.cmd([[
+  cnoreabbrev <expr> Lexplore getcmdtype() ==# ':' && getcmdline() ==# 'Lexplore' ? 'Lexplore!' : 'Lexplore'
+  cnoreabbrev <expr> Explore  getcmdtype() ==# ':' && getcmdline() ==# 'Explore'  ? 'Lexplore!' : 'Explore'
+]])
+
+-- Highlight yank
 vim.api.nvim_create_autocmd("TextYankPost", {
   pattern = "*",
   callback = function()
@@ -149,10 +174,35 @@ vim.api.nvim_create_autocmd("TextYankPost", {
   end,
 })
 
--- ─── Trim trailing whitespace on save ───
+-- Trim trailing whitespace on save
 vim.api.nvim_create_autocmd("BufWritePre", {
   pattern = "*",
   callback = function()
     vim.cmd("%s/\\s\\+$//e")
+  end,
+})
+
+-- Startup directory opens with Telescope
+vim.api.nvim_create_autocmd("VimEnter", {
+  desc = "Open Telescope instead of Netrw on startup directory",
+  callback = function(data)
+    if vim.fn.isdirectory(data.file) == 1 then
+      local target_dir = vim.fn.fnamemodify(data.file, ":p")
+      vim.cmd("enew")
+      vim.cmd("silent! bwipeout " .. data.buf)
+      vim.cmd.cd(target_dir)
+      require("telescope.builtin").find_files({cwd = target_dir})
+    end
+  end,
+})
+
+-- Tab formatting for 4-space languages
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = { "python", "rust", "java", "kt", "c", "cpp" },
+  callback = function()
+    vim.opt_local.tabstop = 4
+    vim.opt_local.shiftwidth = 4
+    vim.opt_local.softtabstop = 4
+    vim.opt_local.expandtab = true
   end,
 })

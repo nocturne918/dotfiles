@@ -24,7 +24,9 @@ link() {
 for f in "$DOTFILES"/.??*; do
   [ "$(basename "$f")" = ".git" ] && continue
   [ "$(basename "$f")" = ".config" ] && continue
+  [ "$(basename "$f")" = ".colima" ] && continue
   [ "$(basename "$f")" = ".DS_Store" ] && continue
+  [ "$(basename "$f")" = ".pi" ] && continue
   link "$f" "$HOME/$(basename "$f")"
 done
 
@@ -37,5 +39,13 @@ done
 # VS Code
 link "$DOTFILES/vscode/settings.json" "$HOME/Library/Application Support/Code/User/settings.json"
 link "$DOTFILES/vscode/keybindings.json" "$HOME/Library/Application Support/Code/User/keybindings.json"
+
+# Colima
+link "$DOTFILES/.colima/default/colima.yaml" "$HOME/.colima/default/colima.yaml"
+
+# Pi
+link "$DOTFILES/.pi/agent/APPEND_SYSTEM.md" "$HOME/.pi/agent/APPEND_SYSTEM.md"
+link "$DOTFILES/.pi/agent/keybindings.json" "$HOME/.pi/agent/keybindings.json"
+link "$DOTFILES/.pi/agent/settings.json" "$HOME/.pi/agent/settings.json"
 
 echo "[DONE] Backups: $BACKUP"
