@@ -98,8 +98,20 @@ end
 vim.o.statusline = "%!v:lua.statusline()"
 vim.o.laststatus = 2
 
+-- Tree-sitter (start on all filetypes except LaTeX per vimtex recommendation)
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "*",
+  callback = function(args)
+    local ft = vim.bo[args.buf].filetype
+    if ft == "tex" or ft == "plaintex" then
+      return
+    end
+    pcall(vim.treesitter.start, args.buf)
+  end,
+})
+
 -- LSP
-vim.lsp.enable({ "lua_ls" })
+vim.lsp.enable({ "clangd", "ts_ls", "lua_ls", "texlab" })
 
 -- LSP keymaps
 map("n", "K", vim.lsp.buf.hover, { desc = "Hover docs" })
@@ -205,4 +217,11 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.opt_local.softtabstop = 4
     vim.opt_local.expandtab = true
   end,
+})
+
+vim.filetype.add({
+  extension = {
+    cu = "cpp",
+    cuh = "cpp",
+  },
 })

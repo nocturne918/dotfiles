@@ -7,6 +7,11 @@ return {
   },
 
   {
+    "neovim/nvim-lspconfig",
+    lazy = false,
+  },
+
+  {
     "HakonHarnes/img-clip.nvim",
     event = "VeryLazy",
     keys = {
@@ -64,8 +69,6 @@ return {
       vim.g.vimtex_view_skim_activate = 0
       vim.g.vimtex_compiler_method = "latexmk"
       vim.g.vimtex_compiler_latexmk = {
-        aux_dir = "build",
-        out_dir = "build",
         callback = 1,
         continuous = 1,
         executable = "latexmk",
