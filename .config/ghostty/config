@@ -6,6 +6,10 @@ copy-on-select = clipboard
 unfocused-split-opacity = 1.0
 split-divider-color = "#0000FF"
 
+# split creation (Linux / avoids Ctrl+D EOF)
+keybind = ctrl+shift+d=new_split:right
+keybind = ctrl+shift+alt+d=new_split:down
+
 # split navigation (Cmd + Ctrl + hjkl)
 keybind = super+ctrl+h=goto_split:left
 keybind = super+ctrl+j=goto_split:down
