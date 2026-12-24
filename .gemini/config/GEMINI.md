@@ -1,0 +1,1 @@
+- Prefer proper, long-term solutions over temporary shortcuts. Do not leave shortcuts or workarounds outside of experiments.
